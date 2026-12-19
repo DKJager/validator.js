@@ -133,7 +133,7 @@ const validators = {
     if (!str.match(/^\d{10}$/)) return false;
     str = (`0000${str}`).slice(str.length - 6);
 
-    if (parseInt(str.slice(3, 9), 10) === 0) return false;
+    if (Number.parseInt(str.slice(3, 9), 10) === 0) return false;
 
     const lastNumber = parseInt(str.slice(9, 10), 10);
     let sum = 0;
@@ -177,7 +177,7 @@ const validators = {
     // validate check digit
     let sum = 0;
     for (let i = 0; i < 12; i++) {
-      sum += parseInt(str[i], 10) * (13 - i);
+      sum += Number.parseInt(str[i], 10) * (13 - i);
     }
     return str[12] === ((11 - (sum % 11)) % 10).toString();
   },
@@ -291,7 +291,7 @@ const validators = {
 
       let power = 0;
       for (let i = 0; i < 17; i++) {
-        power += parseInt(id17.charAt(i), 10) * parseInt(powers[i], 10);
+        power += Number.parseInt(id17.charAt(i), 10) * Number.parseInt(powers[i], 10);
       }
 
       let mod = power % 11;
