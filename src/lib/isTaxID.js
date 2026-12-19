@@ -860,13 +860,13 @@ function plPlCheck(tin) {
     }
     checksum %= 11;
     if (checksum === 10) { return false; }
-    return (checksum === parseInt(tin[9], 10));
+    return (checksum === Number.parseInt(tin[9], 10));
   }
 
   // PESEL
   // Extract full year using month
   let full_year = tin.slice(0, 2);
-  let month = parseInt(tin.slice(2, 4), 10);
+  let month = Number.parseInt(tin.slice(2, 4), 10);
   if (month > 80) {
     full_year = `18${full_year}`;
     month -= 80;
