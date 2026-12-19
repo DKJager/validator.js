@@ -409,7 +409,7 @@ function esEsCheck(tin) {
   let chars = tin.toUpperCase().split('');
 
   // Replace initial letter if needed
-  if (isNaN(parseInt(chars[0], 10)) && chars.length > 1) {
+  if (Number.isNaN(parseInt(chars[0], 10)) && chars.length > 1) {
     let lead_replace = 0;
     switch (chars[0]) {
       case 'Y':
@@ -707,7 +707,7 @@ function itItCheck(tin) {
   let checksum = 0;
   for (let i = 1; i < chars.length - 1; i += 2) {
     let char_to_int = parseInt(chars[i], 10);
-    if (isNaN(char_to_int)) {
+    if (Number.isNaN(char_to_int)) {
       char_to_int = chars[i].charCodeAt(0) - 65;
     }
     checksum += char_to_int;
